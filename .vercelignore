@@ -1,0 +1,6 @@
+tests
+dock-src
+supabase
+vendor/README.md
+tsconfig.js.json
+browser-globals.d.ts

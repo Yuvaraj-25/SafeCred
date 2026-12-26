@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /account.html
+Disallow: /dashboard.html
+Disallow: /orders.html
+Disallow: /welcome.html
+Disallow: /signup.html
+Disallow: /offline.html
+
+Sitemap: https://www.safecred.in/sitemap.xml

@@ -1,0 +1,270 @@
+/* SafeCred CIBIL flow: frosted-glass skin. Styles only - the page markup, cibil-page.js, cibil-pay.js and the
+   payment/report logic are unchanged. Loaded after the page's own styles; the status and report screens inject
+   their styles at run time, so their overrides here are prefixed with `html body` to win.
+   One memorable thing: the score dial, sitting in its own glass disc. Everything else stays quiet. */
+
+:root {
+  --g-ink: #0a1f44;
+  --g-ink2: #334866;
+  --g-mute: #5b6b85;
+  --g-navy: #0b2b5e;
+  --g-blue: #2f5bd3;
+  --g-green: #1f9d6b;
+  --g-amber: #e9a23b;
+  --g-glass: rgba(255, 255, 255, .58);
+  --g-glass-hi: rgba(255, 255, 255, .8);
+  --g-tile: rgba(255, 255, 255, .5);
+  --g-edge: rgba(255, 255, 255, .78);
+  --g-line: rgba(16, 42, 94, .12);
+  --g-shadow: 0 24px 60px -28px rgba(16, 42, 94, .45), 0 2px 8px -2px rgba(16, 42, 94, .08);
+  --g-blur: blur(22px) saturate(165%);
+}
+
+/* ---------- the field behind the glass: score-band colours, softly out of focus ---------- */
+.rx-cibil-page,
+html body .cms {
+  background-color: #e8eef9;
+  background-image:
+    radial-gradient(38rem 30rem at 8% 0%, rgba(47, 91, 211, .32), transparent 70%),
+    radial-gradient(30rem 26rem at 100% 18%, rgba(31, 157, 107, .24), transparent 70%),
+    radial-gradient(26rem 22rem at 18% 100%, rgba(233, 162, 59, .22), transparent 70%),
+    radial-gradient(34rem 28rem at 88% 100%, rgba(47, 91, 211, .18), transparent 70%);
+  background-attachment: fixed;
+}
+@media (min-width: 1024px) {
+  .rx-cibil-page { background-color: #e8eef9; }
+}
+
+/* ---------- shared glass surface ---------- */
+.rx-cp-steps,
+.rx-cp-card,
+.rx-cp-dial,
+.rx-cp-pop-card,
+html body .cms-card,
+html body .cms-bar {
+  background: var(--g-glass);
+  -webkit-backdrop-filter: var(--g-blur);
+  backdrop-filter: var(--g-blur);
+  border: 1px solid var(--g-edge);
+  box-shadow: var(--g-shadow), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+
+/* ---------- hero ---------- */
+.rx-cp-hero h1 { color: var(--g-ink); letter-spacing: -.02em; }
+.rx-cp-hero p { color: var(--g-ink2); }
+.rx-cp-note-link {
+  display: inline-flex; align-items: center; gap: 6px; width: auto;
+  padding: 7px 14px; border: 1px solid var(--g-edge); border-radius: 999px;
+  background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--g-navy); text-decoration: none; font-weight: 600;
+}
+.rx-cp-note-link:hover { background: rgba(255, 255, 255, .8); }
+
+/* the dial: a glass disc with a faint ring of the score colours */
+@media (min-width: 1024px) {
+  .rx-cp-dial {
+    position: relative; align-self: center; padding: 26px 22px 30px; border-radius: 28px;
+  }
+  .rx-cp-dial::before {
+    content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit;
+    background: conic-gradient(from 200deg, rgba(229, 72, 77, .35), rgba(233, 162, 59, .35), rgba(31, 157, 107, .35), rgba(47, 91, 211, .3), rgba(229, 72, 77, .35));
+    filter: blur(18px); opacity: .7;
+  }
+}
+@media (min-width: 1024px) and (max-height: 820px) {
+  .rx-cp-dial { padding: 2px 12px 4px; border-radius: 22px; }
+  .rx-cp-hero { margin-bottom: 10px; }
+  .rx-cp-steps { margin-bottom: 10px; }
+  .rx-cp-note-link { padding: 3px 12px; }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .rx-cp-options .rx-cp-bureau-card .rx-cp-bureau-body p { font-size: 12.5px; line-height: 1.45; }
+}
+
+/* ---------- step bar ---------- */
+.rx-cp-steps { border-radius: 16px; }
+@media (min-width: 1024px) { .rx-cp-steps { border: 1px solid var(--g-edge); box-shadow: var(--g-shadow), inset 0 1px 0 rgba(255, 255, 255, .9); } }
+.rx-cp-step-item { color: var(--g-mute); }
+.rx-cp-step-num { background: rgba(255, 255, 255, .75); color: var(--g-mute); box-shadow: inset 0 0 0 1px var(--g-line); }
+.rx-cp-step-item.is-active { color: var(--g-navy); }
+.rx-cp-step-item.is-active .rx-cp-step-num { background: var(--g-navy); color: #fff; box-shadow: 0 0 0 4px rgba(47, 91, 211, .16); }
+.rx-cp-step-item.is-done { color: var(--g-green); }
+.rx-cp-step-item.is-done .rx-cp-step-num { background: rgba(31, 157, 107, .14); color: var(--g-green); box-shadow: inset 0 0 0 1px rgba(31, 157, 107, .3); }
+.rx-cp-step-line { background: var(--g-line); }
+.rx-cp-step-line.is-done { background: rgba(31, 157, 107, .45); }
+
+/* ---------- main panel ---------- */
+.rx-cp-card { border-radius: 24px; overflow: visible; }
+@media (min-width: 1024px) { .rx-cp-card { border: 1px solid var(--g-edge); border-radius: 24px; box-shadow: var(--g-shadow), inset 0 1px 0 rgba(255, 255, 255, .9); } }
+.rx-cp-card-head h2 { color: var(--g-ink); }
+.rx-cp-card-sub { color: var(--g-mute); }
+.rx-cp-launch { background: rgba(233, 162, 59, .18); color: #8a5300; box-shadow: inset 0 0 0 1px rgba(233, 162, 59, .35); }
+.rx-cp-off { background: rgba(31, 157, 107, .14); color: #0f7a4f; }
+
+/* step 1: three frosted tiles */
+.rx-cp-bureau-card,
+.rx-cp-options .rx-cp-bureau-card {
+  background: var(--g-tile);
+  border: 1px solid rgba(255, 255, 255, .85);
+  box-shadow: 0 10px 28px -20px rgba(16, 42, 94, .5), inset 0 1px 0 rgba(255, 255, 255, .9);
+  transition: background-color .2s ease, box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.rx-cp-bureau-card:hover,
+.rx-cp-options .rx-cp-bureau-card:hover {
+  background: var(--g-glass-hi);
+  border-color: rgba(47, 91, 211, .35);
+  box-shadow: 0 18px 36px -22px rgba(16, 42, 94, .55), inset 0 1px 0 #fff;
+}
+.rx-cp-bureau-card.is-popular,
+.rx-cp-options .rx-cp-bureau-card.is-popular {
+  background:
+    linear-gradient(rgba(255, 255, 255, .72), rgba(255, 255, 255, .72)) padding-box,
+    linear-gradient(140deg, var(--g-blue), var(--g-green)) border-box;
+  border: 1.5px solid transparent;
+}
+.rx-cp-bureau-card:focus-visible { outline: 3px solid rgba(47, 91, 211, .5); outline-offset: 3px; }
+.rx-cp-bureau-ico { background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px var(--g-line); }
+.rx-cp-bureau-body strong { color: var(--g-ink); }
+.rx-cp-bureau-body p { color: var(--g-mute); }
+.rx-cp-price { color: var(--g-ink); font-variant-numeric: tabular-nums; }
+.rx-cp-was del { color: #8593ab; }
+.rx-cp-bureau-btn { background: rgba(255, 255, 255, .7); border-color: rgba(16, 42, 94, .16); color: var(--g-navy); }
+.rx-cp-badge-pop,
+html body .rx-cp-badge-pop { background: var(--g-navy) !important; box-shadow: 0 8px 18px -10px rgba(11, 43, 94, .8); }
+
+@media (min-width: 1024px) {
+  .rx-cp-options { gap: 12px; border: 0; border-radius: 0; }
+  .rx-cp-options .rx-cp-bureau-card,
+  .rx-cp-options .rx-cp-bureau-card:first-child,
+  .rx-cp-options .rx-cp-bureau-card:last-child { border-radius: 20px; }
+  .rx-cp-options .rx-cp-bureau-card + .rx-cp-bureau-card { border-left-color: rgba(255, 255, 255, .85); }
+  .rx-cp-options .rx-cp-bureau-card.is-popular + .rx-cp-bureau-card,
+  .rx-cp-options .rx-cp-bureau-card + .rx-cp-bureau-card.is-popular { border-left-color: transparent; }
+  .rx-cp-options .rx-cp-bureau-card:hover { transform: translateY(-2px); }
+  .rx-cp-options .rx-cp-bureau-card .rx-cp-bureau-btn { background: rgba(255, 255, 255, .75); border-color: rgba(16, 42, 94, .16); }
+  .rx-cp-options .rx-cp-bureau-card:hover .rx-cp-bureau-btn,
+  .rx-cp-options .rx-cp-bureau-card.is-popular .rx-cp-bureau-btn { background: var(--g-navy); border-color: var(--g-navy); color: #fff; }
+}
+@media (max-width: 640px) {
+  .rx-cp-options { gap: 10px; }
+  .rx-cp-bureau-card { border-radius: 16px; }
+}
+
+/* step 2: fields on frosted white, order panel as a deeper pane */
+.rx-cp-field label { color: var(--g-ink2); }
+.rx-cp-field input,
+.rx-cp-phone-wrap,
+.rx-cp-gopt span {
+  background: rgba(255, 255, 255, .78);
+  border-color: rgba(16, 42, 94, .14);
+}
+.rx-cp-phone-wrap input { background: transparent; }
+.rx-cp-prefix { background: rgba(240, 244, 252, .8); border-right-color: rgba(16, 42, 94, .12); color: var(--g-mute); }
+.rx-cp-field input:focus,
+.rx-cp-phone-wrap:focus-within { background: #fff; border-color: var(--g-blue); box-shadow: 0 0 0 4px rgba(47, 91, 211, .14); }
+.rx-cp-gopt input:checked + span { background: rgba(47, 91, 211, .1); border-color: var(--g-blue); color: var(--g-navy); }
+.rx-cp-consent { color: var(--g-mute); }
+.rx-cp-active-bureau { background: rgba(255, 255, 255, .6); border-color: var(--g-edge); }
+.rx-cp-back-btn { color: var(--g-navy); }
+
+@media (min-width: 1024px) {
+  .rx-cp-col-b {
+    margin: 10px 10px 10px 0;
+    background: rgba(255, 255, 255, .5);
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 18px;
+    box-shadow: inset 0 1px 0 #fff, 0 12px 30px -24px rgba(16, 42, 94, .5);
+  }
+  .rx-cp-sum { border-bottom-color: var(--g-line); }
+}
+.rx-cp-sum h3, .rx-cp-sum-row b { color: var(--g-ink); }
+.rx-cp-sum-row { color: var(--g-ink2); }
+.rx-cp-sum-row b { font-variant-numeric: tabular-nums; }
+.rx-cp-guestnote { background: rgba(254, 242, 242, .75); border-color: rgba(220, 38, 38, .22); }
+.rx-cp-paynote { color: var(--g-mute); }
+
+/* the one solid thing on the page: the Pay button */
+.rx-cp-submit-btn,
+html body .rx-cp-submit-btn {
+  background: linear-gradient(180deg, #14408a, var(--g-navy)) !important;
+  border-radius: 14px;
+  box-shadow: 0 14px 28px -14px rgba(11, 43, 94, .85), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.rx-cp-submit-btn:hover,
+html body .rx-cp-submit-btn:hover { background: linear-gradient(180deg, #1a4ba0, #123a7a) !important; }
+.rx-cp-submit-btn:focus-visible { outline: 3px solid rgba(47, 91, 211, .55); outline-offset: 3px; }
+
+/* ---------- "Good to know" popup ---------- */
+.rx-cp-pop-bg { background: rgba(10, 31, 68, .35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.rx-cp-pop-card { color: var(--g-ink2); background: rgba(255, 255, 255, .72); border-radius: 22px; }
+.rx-cp-pop-head { border-bottom: 1px solid var(--g-line); }
+.rx-cp-pop-head h2 { color: var(--g-ink); }
+.rx-cp-note-pin { background: rgba(233, 162, 59, .2); color: #a86400; }
+.rx-cp-pop-x { background: rgba(16, 42, 94, .06); color: var(--g-ink); }
+.rx-cp-pop-x:hover { background: rgba(16, 42, 94, .12); }
+.rx-cp-pop-body b { color: var(--g-ink); }
+.rx-cp-pop-ok { background: linear-gradient(180deg, #14408a, var(--g-navy)); border-radius: 14px; }
+@media (max-width: 640px) { .rx-cp-pop-card { border-radius: 22px 22px 0 0; } }
+
+/* ---------- status screens (waiting, success, errors, refund) ---------- */
+html body .cms {
+  background-color: #e8eef9;
+  background-image:
+    radial-gradient(40rem 32rem at 50% -10%, var(--cms-glow, rgba(47, 91, 211, .2)), transparent 70%),
+    radial-gradient(34rem 28rem at 0% 30%, rgba(47, 91, 211, .22), transparent 70%),
+    radial-gradient(30rem 26rem at 100% 70%, rgba(31, 157, 107, .18), transparent 70%),
+    radial-gradient(24rem 20rem at 20% 100%, rgba(233, 162, 59, .16), transparent 70%);
+}
+html body .cms::before { background: radial-gradient(closest-side, var(--cms-glow, rgba(47, 91, 211, .14)), transparent); opacity: 1.6; }
+html body .cms-bar { border-width: 0 0 1px; border-radius: 0; box-shadow: 0 10px 30px -24px rgba(16, 42, 94, .5); }
+html body .cms-secure { background: rgba(255, 255, 255, .7); border-color: rgba(31, 157, 107, .35); }
+html body .cms-card { border-radius: 28px; }
+html body .cms-title { color: var(--g-ink); }
+html body .cms-text { color: var(--g-ink2); }
+html body .cms-note { color: var(--g-mute); }
+html body .cms-rows { background: rgba(255, 255, 255, .55); border-color: rgba(255, 255, 255, .85); box-shadow: inset 0 1px 0 #fff; }
+html body .cms-row { border-bottom-color: var(--g-line); }
+html body .cms-row span { color: var(--g-mute); }
+html body .cms-btn { background: rgba(255, 255, 255, .7); border-color: rgba(16, 42, 94, .16); color: var(--g-navy); }
+html body .cms-btn:hover { background: rgba(255, 255, 255, .92); }
+html body .cms-btn.is-primary { background: linear-gradient(180deg, #14408a, var(--g-navy)); border-color: transparent; color: #fff; box-shadow: 0 14px 28px -14px rgba(11, 43, 94, .85), inset 0 1px 0 rgba(255, 255, 255, .18); }
+html body .cms-btn.is-primary:hover { background: linear-gradient(180deg, #1a4ba0, #123a7a); }
+html body .cms-anim { filter: drop-shadow(0 12px 24px var(--cms-glow, rgba(47, 91, 211, .25))); }
+@media (min-width: 1000px) {
+  html body .cms-card.is-wide .cms-aside .cms-rows { background: none; border: 0; border-top: 1px solid var(--g-line); box-shadow: none; border-radius: 0; }
+}
+
+/* ---------- report on the success screen ---------- */
+html body .cmr-panel { background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; box-shadow: inset 0 1px 0 #fff, 0 16px 36px -28px rgba(16, 42, 94, .55); }
+@media (min-width: 1000px) { html body .cms-card.is-wide .cmr-panel { border: 1px solid rgba(255, 255, 255, .9); border-radius: 20px; } }
+html body .cmr-id { background: rgba(255, 255, 255, .6); border-color: var(--g-line); }
+html body .cmr-sec, html body .cmr-note { border-top-color: var(--g-line); }
+html body .cms-card.is-wide .cmr-secs.is-many .cmr-sec + .cmr-sec { border-left-color: var(--g-line); }
+html body .cmr-dial { filter: drop-shadow(0 10px 18px rgba(16, 42, 94, .14)); }
+html body .cmr-btn { background: rgba(255, 255, 255, .72); border-color: rgba(16, 42, 94, .16); color: var(--g-navy); }
+html body .cmr-btn:hover { background: rgba(255, 255, 255, .95); border-color: rgba(47, 91, 211, .4); }
+html body .cmr-btn.is-primary { background: linear-gradient(180deg, #14408a, var(--g-navy)); border-color: transparent; color: #fff; }
+html body .cmr-btn.is-primary:hover { background: linear-gradient(180deg, #1a4ba0, #123a7a); }
+html body .cmr-pdf.is-live { background: rgba(255, 247, 222, .8); border-color: rgba(233, 162, 59, .55); }
+html body .cmr-pdf.is-done { background: rgba(241, 245, 249, .75); border-color: var(--g-line); }
+html body .cmr-wait, html body .cmr-refund { background: rgba(239, 245, 255, .75); border-color: rgba(47, 91, 211, .22); }
+html body .cmr-alert { background: rgba(255, 247, 237, .8); border-color: rgba(234, 88, 12, .25); }
+html body .cmr-link.is-wa { background: rgba(232, 249, 238, .8); }
+html body .cmr-link.is-mail { background: rgba(232, 239, 255, .8); }
+
+/* ---------- fallbacks and preferences ---------- */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rx-cp-steps, .rx-cp-card, .rx-cp-dial, .rx-cp-pop-card, html body .cms-card, html body .cms-bar { background: rgba(255, 255, 255, .94); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .rx-cp-steps, .rx-cp-card, .rx-cp-dial, .rx-cp-pop-card, html body .cms-card, html body .cms-bar,
+  .rx-cp-bureau-card, .rx-cp-options .rx-cp-bureau-card, .rx-cp-col-b { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rx-cp-bureau-card, .rx-cp-options .rx-cp-bureau-card { transition: none; }
+  .rx-cp-options .rx-cp-bureau-card:hover { transform: none; }
+}
+@media (max-width: 1023px) {
+  /* phones: fixed backgrounds jank on scroll; let the field scroll with the page */
+  .rx-cibil-page, html body .cms { background-attachment: scroll; }
+}

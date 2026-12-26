@@ -1,0 +1,312 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'; script-src 'self' 'sha256-oi4U5b0tY8OYXIedLPOYdl0JXErw4+MzS0zh0xT2dug=' 'sha256-3F9uvr7eEPlZJOH2qy1p+CsjWCocm9wK01gVUyTlc+8=' 'sha256-HFFRbDn7x40WyBmVUikLAKYR9Ni1+iMh01leSu7qrog=' 'sha256-RXwkSRwt0K23oo3X/VCFYKh6fpa7vWKs9vAzgfRkwiA=' 'sha256-YN3LxlhJghT8L1SBkv0JsFNS4p+d48h1zc0MluhtovQ=' 'sha256-drcuxzJLWFnnDOQdlKM3vvoo9y/+XnPPI15KOQiEuTY=' 'sha256-/qbgPDwyXYepX2Q4xWmRJtYPAntZOT6hea/1W9nbTO0=' 'sha256-FBFBpnmgn209SN5P7ksCrEsJtpviGB1eg3BDRhJaXko=' https://*.razorpay.com https://challenges.cloudflare.com https://*.googletagmanager.com"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), usb=()"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(js|css|svg|png|jpg|jpeg|webp|woff2|woff)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/manifest.webmanifest",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/manifest+json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/cron/reconcile.ts": {
+      "maxDuration": 60
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/cron/reconcile",
+      "schedule": "17 3 * * *"
+    },
+    {
+      "path": "/api/cron/retention",
+      "schedule": "41 2 * * *"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/auction-admin.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction-bank.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction-bidder.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auctions.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/bank-account.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/business-loans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/car-loans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/funding-loans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gold-loans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-loan-eligibility.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-loan-lenders.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-loans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/insurance.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mutual-funds.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/offers.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/personal-loans.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/track.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction-admin",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction-bank",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction-bidder",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auction",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auctions",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/bank-account",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/business-loans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/car-loans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/funding-loans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gold-loans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-loan-eligibility",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-loan-lenders",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/home-loans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/insurance",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/mutual-funds",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/offers",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/personal-loans",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/real-estate",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/track",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
